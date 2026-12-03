@@ -218,12 +218,27 @@ CREATE TABLE transactions (
   created_by              CHAR(36)      NULL,
   posted_at               TIMESTAMP     NULL,
   created_at              TIMESTAMP     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  block_height            BIGINT UNSIGNED NULL,
+  prev_hash               CHAR(64)      NULL,
+  block_hash              CHAR(64)      NULL,
   PRIMARY KEY (id),
   UNIQUE KEY transactions_reference_key (reference),
+  UNIQUE KEY transactions_block_height_key (block_height),
   UNIQUE KEY transactions_idempotency_key (idempotency_key),
   CONSTRAINT transactions_org_fk FOREIGN KEY (organization_id) REFERENCES organizations(id) ON DELETE SET NULL,
   CONSTRAINT transactions_reverses_fk FOREIGN KEY (reverses_transaction_id) REFERENCES transactions(id)
 ) ENGINE=InnoDB;
+
+CREATE TABLE ledger_chain_state (
+  id         TINYINT UNSIGNED NOT NULL,
+  tip_height BIGINT UNSIGNED  NOT NULL DEFAULT 0,
+  tip_hash   CHAR(64)         NOT NULL,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (id)
+) ENGINE=InnoDB;
+
+INSERT INTO ledger_chain_state (id, tip_height, tip_hash)
+VALUES (1, 0, '0000000000000000000000000000000000000000000000000000000000000000');
 
 CREATE TABLE ledger_entries (
   id                CHAR(36)      NOT NULL DEFAULT (UUID()),

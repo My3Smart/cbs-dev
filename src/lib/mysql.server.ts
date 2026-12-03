@@ -210,6 +210,8 @@ export async function postTransaction(
   ]);
   const row = await one<{ id: string }>("SELECT @cbs_txn AS id", [], conn);
   if (!row?.id) throw new Error("Ledger posting failed.");
+  const { sealBlock } = await import("./ledger-chain.server");
+  await sealBlock(conn, row.id);
   if (args.createdBy) {
     await conn.query("UPDATE transactions SET created_by = ? WHERE id = ? AND created_by IS NULL", [
       args.createdBy,

@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { AdminShell } from "@/components/admin/AdminShell";
+import { ChainVerifier } from "@/components/admin/ChainVerifier";
 import { DataTable, PageHeader, StatCard, StatusPill, type Column } from "@/components/admin/primitives";
 import { useTable } from "@/lib/queries";
 import { amount, dateTime } from "@/lib/format";
@@ -117,6 +118,7 @@ function LedgerPage() {
           tone={debits === credits ? "primary" : "debit"}
         />
       </div>
+      <ChainVerifier />
       <section className="space-y-3">
         <h2 className="label-caps">Chart of accounts</h2>
         <DataTable columns={accountColumns} rows={accounts.data} loading={accounts.isLoading} />
