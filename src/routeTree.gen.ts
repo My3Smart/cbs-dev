@@ -35,6 +35,9 @@ import { Route as ApiV1UsersSyncRouteImport } from './routes/api/v1/users/sync'
 import { Route as ApiV1WalletsReloadRouteImport } from './routes/api/v1/wallets/reload'
 import { Route as ApiV1DependentsChildIdBalanceRouteImport } from './routes/api/v1/dependents/$childId/balance'
 import { Route as ApiV1DependentsChildIdTransferRouteImport } from './routes/api/v1/dependents/$childId/transfer'
+import { Route as ApiV1MerchantsAuthLoginRouteImport } from './routes/api/v1/merchants/auth/login'
+import { Route as ApiV1MerchantsMeBalanceRouteImport } from './routes/api/v1/merchants/me/balance'
+import { Route as ApiV1MerchantsPosPayRouteImport } from './routes/api/v1/merchants/pos/pay'
 import { Route as ApiV1UsersDependentsSyncRouteImport } from './routes/api/v1/users/dependents/sync'
 import { Route as ApiV1UsersMeBalanceRouteImport } from './routes/api/v1/users/me/balance'
 import { Route as ApiV1UsersMeDependentsRouteImport } from './routes/api/v1/users/me/dependents'
@@ -172,6 +175,21 @@ const ApiV1DependentsChildIdTransferRoute =
     path: '/api/v1/dependents/$childId/transfer',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ApiV1MerchantsAuthLoginRoute = ApiV1MerchantsAuthLoginRouteImport.update({
+  id: '/auth/login',
+  path: '/auth/login',
+  getParentRoute: () => ApiV1MerchantsRoute,
+} as any)
+const ApiV1MerchantsMeBalanceRoute = ApiV1MerchantsMeBalanceRouteImport.update({
+  id: '/me/balance',
+  path: '/me/balance',
+  getParentRoute: () => ApiV1MerchantsRoute,
+} as any)
+const ApiV1MerchantsPosPayRoute = ApiV1MerchantsPosPayRouteImport.update({
+  id: '/pos/pay',
+  path: '/pos/pay',
+  getParentRoute: () => ApiV1MerchantsRoute,
+} as any)
 const ApiV1UsersDependentsSyncRoute =
   ApiV1UsersDependentsSyncRouteImport.update({
     id: '/api/v1/users/dependents/sync',
@@ -214,7 +232,7 @@ export interface FileRoutesByFullPath {
   '/users': typeof UsersRoute
   '/wallet-test': typeof WalletTestRoute
   '/wallets': typeof WalletsRoute
-  '/api/v1/merchants': typeof ApiV1MerchantsRoute
+  '/api/v1/merchants': typeof ApiV1MerchantsRouteWithChildren
   '/api/v1/payment-providers': typeof ApiV1PaymentProvidersRoute
   '/api/v1/auth/login': typeof ApiV1AuthLoginRoute
   '/api/v1/cards/transfer': typeof ApiV1CardsTransferRoute
@@ -222,6 +240,9 @@ export interface FileRoutesByFullPath {
   '/api/v1/wallets/reload': typeof ApiV1WalletsReloadRouteWithChildren
   '/api/v1/dependents/$childId/balance': typeof ApiV1DependentsChildIdBalanceRoute
   '/api/v1/dependents/$childId/transfer': typeof ApiV1DependentsChildIdTransferRoute
+  '/api/v1/merchants/auth/login': typeof ApiV1MerchantsAuthLoginRoute
+  '/api/v1/merchants/me/balance': typeof ApiV1MerchantsMeBalanceRoute
+  '/api/v1/merchants/pos/pay': typeof ApiV1MerchantsPosPayRoute
   '/api/v1/users/dependents/sync': typeof ApiV1UsersDependentsSyncRoute
   '/api/v1/users/me/balance': typeof ApiV1UsersMeBalanceRoute
   '/api/v1/users/me/dependents': typeof ApiV1UsersMeDependentsRoute
@@ -246,7 +267,7 @@ export interface FileRoutesByTo {
   '/users': typeof UsersRoute
   '/wallet-test': typeof WalletTestRoute
   '/wallets': typeof WalletsRoute
-  '/api/v1/merchants': typeof ApiV1MerchantsRoute
+  '/api/v1/merchants': typeof ApiV1MerchantsRouteWithChildren
   '/api/v1/payment-providers': typeof ApiV1PaymentProvidersRoute
   '/api/v1/auth/login': typeof ApiV1AuthLoginRoute
   '/api/v1/cards/transfer': typeof ApiV1CardsTransferRoute
@@ -254,6 +275,9 @@ export interface FileRoutesByTo {
   '/api/v1/wallets/reload': typeof ApiV1WalletsReloadRouteWithChildren
   '/api/v1/dependents/$childId/balance': typeof ApiV1DependentsChildIdBalanceRoute
   '/api/v1/dependents/$childId/transfer': typeof ApiV1DependentsChildIdTransferRoute
+  '/api/v1/merchants/auth/login': typeof ApiV1MerchantsAuthLoginRoute
+  '/api/v1/merchants/me/balance': typeof ApiV1MerchantsMeBalanceRoute
+  '/api/v1/merchants/pos/pay': typeof ApiV1MerchantsPosPayRoute
   '/api/v1/users/dependents/sync': typeof ApiV1UsersDependentsSyncRoute
   '/api/v1/users/me/balance': typeof ApiV1UsersMeBalanceRoute
   '/api/v1/users/me/dependents': typeof ApiV1UsersMeDependentsRoute
@@ -279,7 +303,7 @@ export interface FileRoutesById {
   '/users': typeof UsersRoute
   '/wallet-test': typeof WalletTestRoute
   '/wallets': typeof WalletsRoute
-  '/api/v1/merchants': typeof ApiV1MerchantsRoute
+  '/api/v1/merchants': typeof ApiV1MerchantsRouteWithChildren
   '/api/v1/payment-providers': typeof ApiV1PaymentProvidersRoute
   '/api/v1/auth/login': typeof ApiV1AuthLoginRoute
   '/api/v1/cards/transfer': typeof ApiV1CardsTransferRoute
@@ -287,6 +311,9 @@ export interface FileRoutesById {
   '/api/v1/wallets/reload': typeof ApiV1WalletsReloadRouteWithChildren
   '/api/v1/dependents/$childId/balance': typeof ApiV1DependentsChildIdBalanceRoute
   '/api/v1/dependents/$childId/transfer': typeof ApiV1DependentsChildIdTransferRoute
+  '/api/v1/merchants/auth/login': typeof ApiV1MerchantsAuthLoginRoute
+  '/api/v1/merchants/me/balance': typeof ApiV1MerchantsMeBalanceRoute
+  '/api/v1/merchants/pos/pay': typeof ApiV1MerchantsPosPayRoute
   '/api/v1/users/dependents/sync': typeof ApiV1UsersDependentsSyncRoute
   '/api/v1/users/me/balance': typeof ApiV1UsersMeBalanceRoute
   '/api/v1/users/me/dependents': typeof ApiV1UsersMeDependentsRoute
@@ -321,6 +348,9 @@ export interface FileRouteTypes {
     | '/api/v1/wallets/reload'
     | '/api/v1/dependents/$childId/balance'
     | '/api/v1/dependents/$childId/transfer'
+    | '/api/v1/merchants/auth/login'
+    | '/api/v1/merchants/me/balance'
+    | '/api/v1/merchants/pos/pay'
     | '/api/v1/users/dependents/sync'
     | '/api/v1/users/me/balance'
     | '/api/v1/users/me/dependents'
@@ -353,6 +383,9 @@ export interface FileRouteTypes {
     | '/api/v1/wallets/reload'
     | '/api/v1/dependents/$childId/balance'
     | '/api/v1/dependents/$childId/transfer'
+    | '/api/v1/merchants/auth/login'
+    | '/api/v1/merchants/me/balance'
+    | '/api/v1/merchants/pos/pay'
     | '/api/v1/users/dependents/sync'
     | '/api/v1/users/me/balance'
     | '/api/v1/users/me/dependents'
@@ -385,6 +418,9 @@ export interface FileRouteTypes {
     | '/api/v1/wallets/reload'
     | '/api/v1/dependents/$childId/balance'
     | '/api/v1/dependents/$childId/transfer'
+    | '/api/v1/merchants/auth/login'
+    | '/api/v1/merchants/me/balance'
+    | '/api/v1/merchants/pos/pay'
     | '/api/v1/users/dependents/sync'
     | '/api/v1/users/me/balance'
     | '/api/v1/users/me/dependents'
@@ -410,7 +446,7 @@ export interface RootRouteChildren {
   UsersRoute: typeof UsersRoute
   WalletTestRoute: typeof WalletTestRoute
   WalletsRoute: typeof WalletsRoute
-  ApiV1MerchantsRoute: typeof ApiV1MerchantsRoute
+  ApiV1MerchantsRoute: typeof ApiV1MerchantsRouteWithChildren
   ApiV1PaymentProvidersRoute: typeof ApiV1PaymentProvidersRoute
   ApiV1AuthLoginRoute: typeof ApiV1AuthLoginRoute
   ApiV1CardsTransferRoute: typeof ApiV1CardsTransferRoute
@@ -607,6 +643,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1DependentsChildIdTransferRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/merchants/auth/login': {
+      id: '/api/v1/merchants/auth/login'
+      path: '/auth/login'
+      fullPath: '/api/v1/merchants/auth/login'
+      preLoaderRoute: typeof ApiV1MerchantsAuthLoginRouteImport
+      parentRoute: typeof ApiV1MerchantsRoute
+    }
+    '/api/v1/merchants/me/balance': {
+      id: '/api/v1/merchants/me/balance'
+      path: '/me/balance'
+      fullPath: '/api/v1/merchants/me/balance'
+      preLoaderRoute: typeof ApiV1MerchantsMeBalanceRouteImport
+      parentRoute: typeof ApiV1MerchantsRoute
+    }
+    '/api/v1/merchants/pos/pay': {
+      id: '/api/v1/merchants/pos/pay'
+      path: '/pos/pay'
+      fullPath: '/api/v1/merchants/pos/pay'
+      preLoaderRoute: typeof ApiV1MerchantsPosPayRouteImport
+      parentRoute: typeof ApiV1MerchantsRoute
+    }
     '/api/v1/users/dependents/sync': {
       id: '/api/v1/users/dependents/sync'
       path: '/api/v1/users/dependents/sync'
@@ -638,6 +695,22 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface ApiV1MerchantsRouteChildren {
+  ApiV1MerchantsAuthLoginRoute: typeof ApiV1MerchantsAuthLoginRoute
+  ApiV1MerchantsMeBalanceRoute: typeof ApiV1MerchantsMeBalanceRoute
+  ApiV1MerchantsPosPayRoute: typeof ApiV1MerchantsPosPayRoute
+}
+
+const ApiV1MerchantsRouteChildren: ApiV1MerchantsRouteChildren = {
+  ApiV1MerchantsAuthLoginRoute: ApiV1MerchantsAuthLoginRoute,
+  ApiV1MerchantsMeBalanceRoute: ApiV1MerchantsMeBalanceRoute,
+  ApiV1MerchantsPosPayRoute: ApiV1MerchantsPosPayRoute,
+}
+
+const ApiV1MerchantsRouteWithChildren = ApiV1MerchantsRoute._addFileChildren(
+  ApiV1MerchantsRouteChildren,
+)
+
 interface ApiV1WalletsReloadRouteChildren {
   ApiV1WalletsReloadConfirmRoute: typeof ApiV1WalletsReloadConfirmRoute
 }
@@ -668,7 +741,7 @@ const rootRouteChildren: RootRouteChildren = {
   UsersRoute: UsersRoute,
   WalletTestRoute: WalletTestRoute,
   WalletsRoute: WalletsRoute,
-  ApiV1MerchantsRoute: ApiV1MerchantsRoute,
+  ApiV1MerchantsRoute: ApiV1MerchantsRouteWithChildren,
   ApiV1PaymentProvidersRoute: ApiV1PaymentProvidersRoute,
   ApiV1AuthLoginRoute: ApiV1AuthLoginRoute,
   ApiV1CardsTransferRoute: ApiV1CardsTransferRoute,
