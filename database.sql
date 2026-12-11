@@ -756,3 +756,22 @@ CREATE TABLE IF NOT EXISTS dependent_cards (
   UNIQUE KEY dependent_cards_uid_key (card_uid),
   CONSTRAINT dependent_cards_user_fk FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;
+
+-- UPDATE 11122026: e-KYC submissions (also auto-created by the app on first use)
+CREATE TABLE IF NOT EXISTS kyc_submissions (
+  id CHAR(36) NOT NULL,
+  user_id CHAR(36) NOT NULL,
+  ic_number VARCHAR(40) NULL,
+  ic_front MEDIUMBLOB NULL, ic_front_mime VARCHAR(40) NULL,
+  ic_back MEDIUMBLOB NULL, ic_back_mime VARCHAR(40) NULL,
+  selfie MEDIUMBLOB NULL, selfie_mime VARCHAR(40) NULL,
+  face_match TINYINT(1) NULL,
+  face_confidence DECIMAL(5,4) NULL,
+  face_reason VARCHAR(500) NULL,
+  review_status ENUM('AUTO_APPROVED','MANUAL_REVIEW','APPROVED','REJECTED') NOT NULL,
+  reviewed_by CHAR(36) NULL, reviewed_at TIMESTAMP NULL, review_note VARCHAR(500) NULL,
+  images_expire_at TIMESTAMP NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  PRIMARY KEY (id), KEY kyc_user_idx (user_id), KEY kyc_status_idx (review_status),
+  CONSTRAINT kyc_user_fk FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;

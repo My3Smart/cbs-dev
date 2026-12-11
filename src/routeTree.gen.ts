@@ -16,6 +16,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ClustersRouteImport } from './routes/clusters'
 import { Route as DemoWalletRouteImport } from './routes/demo-wallet'
 import { Route as DependentsRouteImport } from './routes/dependents'
+import { Route as KycReviewRouteImport } from './routes/kyc-review'
 import { Route as LedgerRouteImport } from './routes/ledger'
 import { Route as MerchantsRouteImport } from './routes/merchants'
 import { Route as OrganizationsRouteImport } from './routes/organizations'
@@ -30,6 +31,7 @@ import { Route as WalletsRouteImport } from './routes/wallets'
 import { Route as ApiV1MerchantsRouteImport } from './routes/api/v1/merchants'
 import { Route as ApiV1PaymentProvidersRouteImport } from './routes/api/v1/payment-providers'
 import { Route as ApiV1AuthLoginRouteImport } from './routes/api/v1/auth/login'
+import { Route as ApiV1AuthRegisterRouteImport } from './routes/api/v1/auth/register'
 import { Route as ApiV1CardsTransferRouteImport } from './routes/api/v1/cards/transfer'
 import { Route as ApiV1UsersSyncRouteImport } from './routes/api/v1/users/sync'
 import { Route as ApiV1WalletsReloadRouteImport } from './routes/api/v1/wallets/reload'
@@ -41,6 +43,7 @@ import { Route as ApiV1MerchantsPosPayRouteImport } from './routes/api/v1/mercha
 import { Route as ApiV1UsersDependentsSyncRouteImport } from './routes/api/v1/users/dependents/sync'
 import { Route as ApiV1UsersMeBalanceRouteImport } from './routes/api/v1/users/me/balance'
 import { Route as ApiV1UsersMeDependentsRouteImport } from './routes/api/v1/users/me/dependents'
+import { Route as ApiV1UsersMeKycRouteImport } from './routes/api/v1/users/me/kyc'
 import { Route as ApiV1WalletsReloadConfirmRouteImport } from './routes/api/v1/wallets/reload.confirm'
 
 const IndexRoute = IndexRouteImport.update({
@@ -76,6 +79,11 @@ const DemoWalletRoute = DemoWalletRouteImport.update({
 const DependentsRoute = DependentsRouteImport.update({
   id: '/dependents',
   path: '/dependents',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const KycReviewRoute = KycReviewRouteImport.update({
+  id: '/kyc-review',
+  path: '/kyc-review',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LedgerRoute = LedgerRouteImport.update({
@@ -148,6 +156,11 @@ const ApiV1AuthLoginRoute = ApiV1AuthLoginRouteImport.update({
   path: '/api/v1/auth/login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1AuthRegisterRoute = ApiV1AuthRegisterRouteImport.update({
+  id: '/api/v1/auth/register',
+  path: '/api/v1/auth/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiV1CardsTransferRoute = ApiV1CardsTransferRouteImport.update({
   id: '/api/v1/cards/transfer',
   path: '/api/v1/cards/transfer',
@@ -206,6 +219,11 @@ const ApiV1UsersMeDependentsRoute = ApiV1UsersMeDependentsRouteImport.update({
   path: '/api/v1/users/me/dependents',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1UsersMeKycRoute = ApiV1UsersMeKycRouteImport.update({
+  id: '/api/v1/users/me/kyc',
+  path: '/api/v1/users/me/kyc',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiV1WalletsReloadConfirmRoute =
   ApiV1WalletsReloadConfirmRouteImport.update({
     id: '/confirm',
@@ -221,6 +239,7 @@ export interface FileRoutesByFullPath {
   '/clusters': typeof ClustersRoute
   '/demo-wallet': typeof DemoWalletRoute
   '/dependents': typeof DependentsRoute
+  '/kyc-review': typeof KycReviewRoute
   '/ledger': typeof LedgerRoute
   '/merchants': typeof MerchantsRoute
   '/organizations': typeof OrganizationsRoute
@@ -235,6 +254,7 @@ export interface FileRoutesByFullPath {
   '/api/v1/merchants': typeof ApiV1MerchantsRouteWithChildren
   '/api/v1/payment-providers': typeof ApiV1PaymentProvidersRoute
   '/api/v1/auth/login': typeof ApiV1AuthLoginRoute
+  '/api/v1/auth/register': typeof ApiV1AuthRegisterRoute
   '/api/v1/cards/transfer': typeof ApiV1CardsTransferRoute
   '/api/v1/users/sync': typeof ApiV1UsersSyncRoute
   '/api/v1/wallets/reload': typeof ApiV1WalletsReloadRouteWithChildren
@@ -246,6 +266,7 @@ export interface FileRoutesByFullPath {
   '/api/v1/users/dependents/sync': typeof ApiV1UsersDependentsSyncRoute
   '/api/v1/users/me/balance': typeof ApiV1UsersMeBalanceRoute
   '/api/v1/users/me/dependents': typeof ApiV1UsersMeDependentsRoute
+  '/api/v1/users/me/kyc': typeof ApiV1UsersMeKycRoute
   '/api/v1/wallets/reload/confirm': typeof ApiV1WalletsReloadConfirmRoute
 }
 export interface FileRoutesByTo {
@@ -256,6 +277,7 @@ export interface FileRoutesByTo {
   '/clusters': typeof ClustersRoute
   '/demo-wallet': typeof DemoWalletRoute
   '/dependents': typeof DependentsRoute
+  '/kyc-review': typeof KycReviewRoute
   '/ledger': typeof LedgerRoute
   '/merchants': typeof MerchantsRoute
   '/organizations': typeof OrganizationsRoute
@@ -270,6 +292,7 @@ export interface FileRoutesByTo {
   '/api/v1/merchants': typeof ApiV1MerchantsRouteWithChildren
   '/api/v1/payment-providers': typeof ApiV1PaymentProvidersRoute
   '/api/v1/auth/login': typeof ApiV1AuthLoginRoute
+  '/api/v1/auth/register': typeof ApiV1AuthRegisterRoute
   '/api/v1/cards/transfer': typeof ApiV1CardsTransferRoute
   '/api/v1/users/sync': typeof ApiV1UsersSyncRoute
   '/api/v1/wallets/reload': typeof ApiV1WalletsReloadRouteWithChildren
@@ -281,6 +304,7 @@ export interface FileRoutesByTo {
   '/api/v1/users/dependents/sync': typeof ApiV1UsersDependentsSyncRoute
   '/api/v1/users/me/balance': typeof ApiV1UsersMeBalanceRoute
   '/api/v1/users/me/dependents': typeof ApiV1UsersMeDependentsRoute
+  '/api/v1/users/me/kyc': typeof ApiV1UsersMeKycRoute
   '/api/v1/wallets/reload/confirm': typeof ApiV1WalletsReloadConfirmRoute
 }
 export interface FileRoutesById {
@@ -292,6 +316,7 @@ export interface FileRoutesById {
   '/clusters': typeof ClustersRoute
   '/demo-wallet': typeof DemoWalletRoute
   '/dependents': typeof DependentsRoute
+  '/kyc-review': typeof KycReviewRoute
   '/ledger': typeof LedgerRoute
   '/merchants': typeof MerchantsRoute
   '/organizations': typeof OrganizationsRoute
@@ -306,6 +331,7 @@ export interface FileRoutesById {
   '/api/v1/merchants': typeof ApiV1MerchantsRouteWithChildren
   '/api/v1/payment-providers': typeof ApiV1PaymentProvidersRoute
   '/api/v1/auth/login': typeof ApiV1AuthLoginRoute
+  '/api/v1/auth/register': typeof ApiV1AuthRegisterRoute
   '/api/v1/cards/transfer': typeof ApiV1CardsTransferRoute
   '/api/v1/users/sync': typeof ApiV1UsersSyncRoute
   '/api/v1/wallets/reload': typeof ApiV1WalletsReloadRouteWithChildren
@@ -317,6 +343,7 @@ export interface FileRoutesById {
   '/api/v1/users/dependents/sync': typeof ApiV1UsersDependentsSyncRoute
   '/api/v1/users/me/balance': typeof ApiV1UsersMeBalanceRoute
   '/api/v1/users/me/dependents': typeof ApiV1UsersMeDependentsRoute
+  '/api/v1/users/me/kyc': typeof ApiV1UsersMeKycRoute
   '/api/v1/wallets/reload/confirm': typeof ApiV1WalletsReloadConfirmRoute
 }
 export interface FileRouteTypes {
@@ -329,6 +356,7 @@ export interface FileRouteTypes {
     | '/clusters'
     | '/demo-wallet'
     | '/dependents'
+    | '/kyc-review'
     | '/ledger'
     | '/merchants'
     | '/organizations'
@@ -343,6 +371,7 @@ export interface FileRouteTypes {
     | '/api/v1/merchants'
     | '/api/v1/payment-providers'
     | '/api/v1/auth/login'
+    | '/api/v1/auth/register'
     | '/api/v1/cards/transfer'
     | '/api/v1/users/sync'
     | '/api/v1/wallets/reload'
@@ -354,6 +383,7 @@ export interface FileRouteTypes {
     | '/api/v1/users/dependents/sync'
     | '/api/v1/users/me/balance'
     | '/api/v1/users/me/dependents'
+    | '/api/v1/users/me/kyc'
     | '/api/v1/wallets/reload/confirm'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -364,6 +394,7 @@ export interface FileRouteTypes {
     | '/clusters'
     | '/demo-wallet'
     | '/dependents'
+    | '/kyc-review'
     | '/ledger'
     | '/merchants'
     | '/organizations'
@@ -378,6 +409,7 @@ export interface FileRouteTypes {
     | '/api/v1/merchants'
     | '/api/v1/payment-providers'
     | '/api/v1/auth/login'
+    | '/api/v1/auth/register'
     | '/api/v1/cards/transfer'
     | '/api/v1/users/sync'
     | '/api/v1/wallets/reload'
@@ -389,6 +421,7 @@ export interface FileRouteTypes {
     | '/api/v1/users/dependents/sync'
     | '/api/v1/users/me/balance'
     | '/api/v1/users/me/dependents'
+    | '/api/v1/users/me/kyc'
     | '/api/v1/wallets/reload/confirm'
   id:
     | '__root__'
@@ -399,6 +432,7 @@ export interface FileRouteTypes {
     | '/clusters'
     | '/demo-wallet'
     | '/dependents'
+    | '/kyc-review'
     | '/ledger'
     | '/merchants'
     | '/organizations'
@@ -413,6 +447,7 @@ export interface FileRouteTypes {
     | '/api/v1/merchants'
     | '/api/v1/payment-providers'
     | '/api/v1/auth/login'
+    | '/api/v1/auth/register'
     | '/api/v1/cards/transfer'
     | '/api/v1/users/sync'
     | '/api/v1/wallets/reload'
@@ -424,6 +459,7 @@ export interface FileRouteTypes {
     | '/api/v1/users/dependents/sync'
     | '/api/v1/users/me/balance'
     | '/api/v1/users/me/dependents'
+    | '/api/v1/users/me/kyc'
     | '/api/v1/wallets/reload/confirm'
   fileRoutesById: FileRoutesById
 }
@@ -435,6 +471,7 @@ export interface RootRouteChildren {
   ClustersRoute: typeof ClustersRoute
   DemoWalletRoute: typeof DemoWalletRoute
   DependentsRoute: typeof DependentsRoute
+  KycReviewRoute: typeof KycReviewRoute
   LedgerRoute: typeof LedgerRoute
   MerchantsRoute: typeof MerchantsRoute
   OrganizationsRoute: typeof OrganizationsRoute
@@ -449,6 +486,7 @@ export interface RootRouteChildren {
   ApiV1MerchantsRoute: typeof ApiV1MerchantsRouteWithChildren
   ApiV1PaymentProvidersRoute: typeof ApiV1PaymentProvidersRoute
   ApiV1AuthLoginRoute: typeof ApiV1AuthLoginRoute
+  ApiV1AuthRegisterRoute: typeof ApiV1AuthRegisterRoute
   ApiV1CardsTransferRoute: typeof ApiV1CardsTransferRoute
   ApiV1UsersSyncRoute: typeof ApiV1UsersSyncRoute
   ApiV1WalletsReloadRoute: typeof ApiV1WalletsReloadRouteWithChildren
@@ -457,6 +495,7 @@ export interface RootRouteChildren {
   ApiV1UsersDependentsSyncRoute: typeof ApiV1UsersDependentsSyncRoute
   ApiV1UsersMeBalanceRoute: typeof ApiV1UsersMeBalanceRoute
   ApiV1UsersMeDependentsRoute: typeof ApiV1UsersMeDependentsRoute
+  ApiV1UsersMeKycRoute: typeof ApiV1UsersMeKycRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -508,6 +547,13 @@ declare module '@tanstack/react-router' {
       path: '/dependents'
       fullPath: '/dependents'
       preLoaderRoute: typeof DependentsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/kyc-review': {
+      id: '/kyc-review'
+      path: '/kyc-review'
+      fullPath: '/kyc-review'
+      preLoaderRoute: typeof KycReviewRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ledger': {
@@ -608,6 +654,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1AuthLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/auth/register': {
+      id: '/api/v1/auth/register'
+      path: '/api/v1/auth/register'
+      fullPath: '/api/v1/auth/register'
+      preLoaderRoute: typeof ApiV1AuthRegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/cards/transfer': {
       id: '/api/v1/cards/transfer'
       path: '/api/v1/cards/transfer'
@@ -685,6 +738,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1UsersMeDependentsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/users/me/kyc': {
+      id: '/api/v1/users/me/kyc'
+      path: '/api/v1/users/me/kyc'
+      fullPath: '/api/v1/users/me/kyc'
+      preLoaderRoute: typeof ApiV1UsersMeKycRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/wallets/reload/confirm': {
       id: '/api/v1/wallets/reload/confirm'
       path: '/confirm'
@@ -730,6 +790,7 @@ const rootRouteChildren: RootRouteChildren = {
   ClustersRoute: ClustersRoute,
   DemoWalletRoute: DemoWalletRoute,
   DependentsRoute: DependentsRoute,
+  KycReviewRoute: KycReviewRoute,
   LedgerRoute: LedgerRoute,
   MerchantsRoute: MerchantsRoute,
   OrganizationsRoute: OrganizationsRoute,
@@ -744,6 +805,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiV1MerchantsRoute: ApiV1MerchantsRouteWithChildren,
   ApiV1PaymentProvidersRoute: ApiV1PaymentProvidersRoute,
   ApiV1AuthLoginRoute: ApiV1AuthLoginRoute,
+  ApiV1AuthRegisterRoute: ApiV1AuthRegisterRoute,
   ApiV1CardsTransferRoute: ApiV1CardsTransferRoute,
   ApiV1UsersSyncRoute: ApiV1UsersSyncRoute,
   ApiV1WalletsReloadRoute: ApiV1WalletsReloadRouteWithChildren,
@@ -752,6 +814,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiV1UsersDependentsSyncRoute: ApiV1UsersDependentsSyncRoute,
   ApiV1UsersMeBalanceRoute: ApiV1UsersMeBalanceRoute,
   ApiV1UsersMeDependentsRoute: ApiV1UsersMeDependentsRoute,
+  ApiV1UsersMeKycRoute: ApiV1UsersMeKycRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

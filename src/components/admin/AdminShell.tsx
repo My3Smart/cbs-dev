@@ -17,6 +17,7 @@ import {
   Coins,
   ClipboardPlus,
   Baby,
+  ScanFace,
 } from "lucide-react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -32,6 +33,7 @@ const nav = [
   { to: "/clusters", label: "Clusters", icon: Layers, group: "Details" },
   { to: "/users", label: "Users", icon: Users, group: "Details" },
   { to: "/dependents", label: "Dependents", icon: Baby, group: "Details" },
+  { to: "/kyc-review", label: "KYC Review", icon: ScanFace, group: "Details" },
   { to: "/merchants", label: "Merchants", icon: Store, group: "Details" },
   { to: "/wallets", label: "Accounts & Wallets", icon: Wallet, group: "Financial" },
   { to: "/adjustments", label: "Debit / Credit", icon: Coins, group: "Financial" },
