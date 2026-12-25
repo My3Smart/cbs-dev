@@ -44,6 +44,7 @@ import { Route as ApiV1UsersDependentsSyncRouteImport } from './routes/api/v1/us
 import { Route as ApiV1UsersMeBalanceRouteImport } from './routes/api/v1/users/me/balance'
 import { Route as ApiV1UsersMeDependentsRouteImport } from './routes/api/v1/users/me/dependents'
 import { Route as ApiV1UsersMeKycRouteImport } from './routes/api/v1/users/me/kyc'
+import { Route as ApiV1UsersMeProfileRouteImport } from './routes/api/v1/users/me/profile'
 import { Route as ApiV1WalletsReloadConfirmRouteImport } from './routes/api/v1/wallets/reload.confirm'
 
 const IndexRoute = IndexRouteImport.update({
@@ -224,6 +225,11 @@ const ApiV1UsersMeKycRoute = ApiV1UsersMeKycRouteImport.update({
   path: '/api/v1/users/me/kyc',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiV1UsersMeProfileRoute = ApiV1UsersMeProfileRouteImport.update({
+  id: '/api/v1/users/me/profile',
+  path: '/api/v1/users/me/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiV1WalletsReloadConfirmRoute =
   ApiV1WalletsReloadConfirmRouteImport.update({
     id: '/confirm',
@@ -267,6 +273,7 @@ export interface FileRoutesByFullPath {
   '/api/v1/users/me/balance': typeof ApiV1UsersMeBalanceRoute
   '/api/v1/users/me/dependents': typeof ApiV1UsersMeDependentsRoute
   '/api/v1/users/me/kyc': typeof ApiV1UsersMeKycRoute
+  '/api/v1/users/me/profile': typeof ApiV1UsersMeProfileRoute
   '/api/v1/wallets/reload/confirm': typeof ApiV1WalletsReloadConfirmRoute
 }
 export interface FileRoutesByTo {
@@ -305,6 +312,7 @@ export interface FileRoutesByTo {
   '/api/v1/users/me/balance': typeof ApiV1UsersMeBalanceRoute
   '/api/v1/users/me/dependents': typeof ApiV1UsersMeDependentsRoute
   '/api/v1/users/me/kyc': typeof ApiV1UsersMeKycRoute
+  '/api/v1/users/me/profile': typeof ApiV1UsersMeProfileRoute
   '/api/v1/wallets/reload/confirm': typeof ApiV1WalletsReloadConfirmRoute
 }
 export interface FileRoutesById {
@@ -344,6 +352,7 @@ export interface FileRoutesById {
   '/api/v1/users/me/balance': typeof ApiV1UsersMeBalanceRoute
   '/api/v1/users/me/dependents': typeof ApiV1UsersMeDependentsRoute
   '/api/v1/users/me/kyc': typeof ApiV1UsersMeKycRoute
+  '/api/v1/users/me/profile': typeof ApiV1UsersMeProfileRoute
   '/api/v1/wallets/reload/confirm': typeof ApiV1WalletsReloadConfirmRoute
 }
 export interface FileRouteTypes {
@@ -384,6 +393,7 @@ export interface FileRouteTypes {
     | '/api/v1/users/me/balance'
     | '/api/v1/users/me/dependents'
     | '/api/v1/users/me/kyc'
+    | '/api/v1/users/me/profile'
     | '/api/v1/wallets/reload/confirm'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -422,6 +432,7 @@ export interface FileRouteTypes {
     | '/api/v1/users/me/balance'
     | '/api/v1/users/me/dependents'
     | '/api/v1/users/me/kyc'
+    | '/api/v1/users/me/profile'
     | '/api/v1/wallets/reload/confirm'
   id:
     | '__root__'
@@ -460,6 +471,7 @@ export interface FileRouteTypes {
     | '/api/v1/users/me/balance'
     | '/api/v1/users/me/dependents'
     | '/api/v1/users/me/kyc'
+    | '/api/v1/users/me/profile'
     | '/api/v1/wallets/reload/confirm'
   fileRoutesById: FileRoutesById
 }
@@ -496,6 +508,7 @@ export interface RootRouteChildren {
   ApiV1UsersMeBalanceRoute: typeof ApiV1UsersMeBalanceRoute
   ApiV1UsersMeDependentsRoute: typeof ApiV1UsersMeDependentsRoute
   ApiV1UsersMeKycRoute: typeof ApiV1UsersMeKycRoute
+  ApiV1UsersMeProfileRoute: typeof ApiV1UsersMeProfileRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -745,6 +758,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiV1UsersMeKycRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/v1/users/me/profile': {
+      id: '/api/v1/users/me/profile'
+      path: '/api/v1/users/me/profile'
+      fullPath: '/api/v1/users/me/profile'
+      preLoaderRoute: typeof ApiV1UsersMeProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/v1/wallets/reload/confirm': {
       id: '/api/v1/wallets/reload/confirm'
       path: '/confirm'
@@ -815,6 +835,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiV1UsersMeBalanceRoute: ApiV1UsersMeBalanceRoute,
   ApiV1UsersMeDependentsRoute: ApiV1UsersMeDependentsRoute,
   ApiV1UsersMeKycRoute: ApiV1UsersMeKycRoute,
+  ApiV1UsersMeProfileRoute: ApiV1UsersMeProfileRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
